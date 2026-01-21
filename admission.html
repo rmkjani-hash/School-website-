@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!-- ADMISSION FORM HEADER --><div class="admission-header">
+
+    <div class="header-left">
+        <img src="logo.png" class="school-logo">
+
+        <div class="school-info">
+            <h2>The Excellence School and College System</h2>
+            <h3>Sardarpur</h3>
+            <p>Near GHSS Sardarpur</p>
+            <p>Contact: 0309-0106700 | 0324-6990224</p>
+        </div>
+    </div>
+
+    <!-- PHOTO BOX -->
+    <div class="photo-box">
+        <label>Student Photo</label>
+        <div class="photo-frame">
+            <img id="photoPreview">
+        </div>
+        <input type="file" accept="image/*" onchange="loadPhoto(event)
+        ><div/>
+        
+</div>
+<div class="form-serial">
+    Form No: <span id="serialNumber"></span>
+</div>
+<h3 class="form-title">ADMISSION FORM</h3>
+<html>
+<head>
+    <title>Admission Form</title>
+    <link rel="stylesheet" href="style.css">
+    <div class="qr-code">
+    <canvas id="qrCanvas"></canvas>
+</div>
+</head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+<body>
+
+<div class="header">
+    <img src="logo.png" style="width:70px;"><br>
+    <h1>Admission Form</h1>
+</div>
+
+<div class="nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="admission.html">Admission</a>
+</div>
+
+<div class="container">
+
+<div class="card" id="printArea">
+
+<form onsubmit="sendWhatsApp(); return false;">
+
+    <input id="sname" type="text" placeholder="Student Name" required>
+
+    <input id="age" type="number" placeholder="Student Age" required>
+
+    <input id="fname" type="text" placeholder="Father Name" required>
+
+    <input id="fcontact" type="tel" placeholder="Father Contact Number" required>
+
+    <input id="class" type="text" placeholder="Class Applying For" required>
+
+    <textarea id="address" rows="3" placeholder="Home Address" required></textarea>
+
+    <label><strong>Student Image:</strong></label><br><br>
+    <input type="file" accept="image/*"><br><br>
+<select id="sendto" required>
+    <option value="">Send Admission To</option>
+    <option value="923090106700">Admission Office</option>
+    <option value="923246990224">CEO Office</option>
+</select>
+<br><br>
+   <form onsubmit="sendWhatsApp(); return false;">
+
+</form>
+
+<br>
+
+<button onclick="window.print()">🖨️ Print / Save PDF</button>
+
+</div>
+
+</div>
+
+<div class="footer">
+    © The Excellence School & College System
+</div>
+
+<!-- Floating WhatsApp -->
+<a class="whatsapp" href="https://wa.me/923090106700" target="_blank">
+💬 WhatsApp
+</a>
+
+<script>
+function sendWhatsApp() {
+
+    var msg =
+    "📘 *New Admission Request* %0A%0A" +
+    "👦 Student Name: " + document.getElementById("sname").value + "%0A" +
+    "🎂 Age: " + document.getElementById("age").value + "%0A" +
+    "👨 Father Name: " + document.getElementById("fname").value + "%0A" +
+    "📞 Father Contact: " + document.getElementById("fcontact").value + "%0A" +
+    "🏫 Class: " + document.getElementById("class").value + "%0A" +
+    "🏠 Address: " + document.getElementById("address").value;
+
+    window.open("https://wa.me/923090106700?text=" + msg, "_blank");
+}
+</script>
+<div class="whatsapp-box">
+    <a href="https://wa.me/923090106700" target="_blank">
+        💬 Admission WhatsApp
+    </a>
+    <a href="https://wa.me/923246990224" target="_blank">
+        💬 CEO WhatsApp
+    </a>
+</div>
+<script>
+function generateSerial() {
+    let lastSerial = localStorage.getItem("admissionSerial");
+
+    if (!lastSerial) {
+        lastSerial = 1000; // starting number
+    } else {
+        lastSerial = parseInt(lastSerial) + 1;
+    }
+
+    localStorage.setItem("admissionSerial", lastSerial);
+    document.getElementById("serialNumber").innerText = "TES-" + lastSerial;
+}
+
+generateSerial();
+</script>
+</body>
+</html>
+<script>
+function loadPhoto(event) {
+    const img = document.getElementById('photoPreview');
+    img.src = URL.createObjectURL(event.target.files[0]);
+}
+</script>
